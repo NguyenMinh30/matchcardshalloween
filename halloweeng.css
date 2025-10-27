@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "poppins", "arial";
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Dòng dưới đây đã được thay đổi để sử dụng hình nền */
+  background-image: url('halloween.jpg'); /* Thay 'halloween_bg.jpg' bằng link ảnh của bạn */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Giữ ảnh nền cố định khi cuộn */
+  overflow: scroll;
+}
+.wrapper {
+  height: 400px;
+  width: 400px;
+  border-radius: 10px;
+}
+.cards,
+.card,
+.view {
+  display: flex;
+  /* display: none; */
+  align-items: center;
+  justify-content: center;
+}
+.cards {
+  height: 100%;
+  width: 100%;
+  padding: 25px;
+  flex-wrap: wrap;
+  background-color: rgba(255, 255, 255, 0.4);
+  justify-content: space-between;
+  border-radius: 10px;
+}
+.treasure {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  font-size: 20px;
+  padding: 25px;
+  flex-wrap: wrap;
+  background-color: rgba(255, 255, 255, 0.4);
+  color: rgb(255, 77, 0);
+  border-radius: 10px;
+}
+
+.cards .card {
+  cursor: pointer;
+  position: relative;
+  perspective: 800px;
+  transform-style: preserve-3d;
+  height: calc(100% / 4 - 10px);
+  width: calc(100% / 4 - 10px);
+}
+.cards .card .view {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 1s linear, opacity 0.1s 0.5s linear;
+  background-color: rgb(255, 128, 0);
+  border-radius: 7px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+}
+
+.card .front-view span {
+  color: #2c2c2b;
+  font-size: 3rem;
+  transform: rotatey(180deg);
+  backface-visibility: hidden;
+}
+
+.card .back-view img {
+  max-width: 45px;
+  max-height: 45px;
+}
+
+.card .back-view {
+  opacity: 0;
+}
+.card .view {
+  transform: rotateY(-180deg);
+}
+
+.card.shake {
+  animation: shake 0.35s ease-in;
+}
+.treasure {
+  animation: shake 0.35s ease-in;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-13px);
+  }
+  40% {
+    transform: translateX(13px);
+  }
+  60% {
+    transform: translateX(-8px);
+  }
+  80% {
+    transform: translateX(8px);
+  }
+}
+.card.flip .view {
+  transform: rotateY(0);
+}
+
+.card.flip .back-view {
+  opacity: 1;
+}
+
+.content {
+  margin-top: 10px;
+  padding: 10px;
+  width: 400px;
+
+  display: flex;
+  justify-content: space-evenly;
+}
+.flips {
+  color: rgb(0, 0, 0);
+  padding: 10px 20px;
+  border-radius: 15px;
+  background-color: rgb(255, 119, 0);
+  border: 2px solid white;
+  font-size: 20px;
+}
+.refresh {
+  color: black;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 15px;
+  background-color: rgb(255, 119, 0);
+  border: 2px solid white;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.refresh:active {
+  transform: scale(0.9);
+}
+
+footer {
+  margin-top: 50px;
+}
+
+.footer-copyright {
+  color: #ffa500; /* Màu cam sáng - Bạn có thể thay đổi mã màu này */
+  /* Các thuộc tính khác như pt-5, pb-2, font-weight-lighter, text-muted có thể được định nghĩa ở nơi khác hoặc là của thư viện */
+}
